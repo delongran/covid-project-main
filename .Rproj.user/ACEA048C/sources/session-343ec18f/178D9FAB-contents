@@ -1,0 +1,54 @@
+---
+title: "Covid Case Sample"
+author: "randi delong"
+format: html
+---
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(usethis) #helps manage github credentials 
+
+use_git_config(user.name = "Randi DeLong", user.email = "delongran@gmail.com")
+
+## https://happygitwithr.com/push-pull-github.html 
+
+#configure default name for branch (main)
+usethis::git_default_branch_configure()
+
+
+```
+
+Need to connect with Github securely https:/ 
+Need a personal access token (PAT) for secure access 
+
+```{r}
+usethis::create_github_token()
+
+```
+
+Copy in console: gitcreds::gitcreds_set()
+
+You should be able to work with GitHub now, i.e. push and pull. 
+
+
+
+## Read in the data
+
+```{r}
+df <- read_csv(here::here("data", "uscases.csv"))
+```
+
+
+## Figtest
+
+```{r}
+mtcars |> 
+  ggplot(mapping = aes(x = hp, 
+                       y = mpg)) + 
+  geom_point() + 
+  geom_smooth() + 
+  labs(title = "This is the plot I want")
+```
+
